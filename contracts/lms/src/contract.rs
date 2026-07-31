@@ -113,6 +113,15 @@ impl LMSContract {
         lesson::remove_lesson(env, caller, course_id, lesson_id)
     }
 
+    /// Returns the current lesson count for a course.
+    pub fn get_course_progress(
+        env: Env,
+        student: Address,
+        course_id: u64,
+    ) -> Result<u32, LmsError> {
+        progress::get_course_progress(env, student, course_id)
+    }
+
     /// Marks `lesson_id` as completed by `student`. Rejects non-enrolled
     /// students, unknown/mismatched lessons, and duplicate completions.
     pub fn complete_lesson(
@@ -121,4 +130,6 @@ impl LMSContract {
         course_id: u64,
         lesson_id: u64,
     ) -> Result<(), LmsError> {
-        progress::complete_lesson
+        progress::complete_lesson(env, student, course_id, lesson_id)
+    }
+}

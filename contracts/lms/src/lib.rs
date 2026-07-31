@@ -16,5 +16,4 @@ pub mod quiz;
 mod test;
 
 pub use contract::*;
-pub use lesson::*;
 pub use models::*;
